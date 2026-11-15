@@ -36,15 +36,41 @@ public class JwtConfig {
     public SecretKey jwtSecretKey(
             @Value("${sportx.jwt.secret}") String secret) {
 
-        byte[] bytes = Base64.getDecoder().decode(secret);
+        return new SecretKeySpec(claveDe(secret), "HmacSHA256");
+    }
 
-        if (bytes.length < 32) {
+    /**
+     * Acepta una clave Base64 de 32 bytes o más, o bien un texto de 32 caracteres
+     * o más (como los que generan los servicios en la nube), del que se deriva
+     * una clave de 256 bits con SHA-256.
+     */
+    static byte[] claveDe(String secret) {
+
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalArgumentException("Falta la clave JWT (SPORTX_JWT_SECRET)");
+        }
+
+        try {
+            byte[] bytes = Base64.getDecoder().decode(secret.trim());
+            if (bytes.length >= 32) {
+                return bytes;
+            }
+        } catch (IllegalArgumentException noEsBase64) {
+            // se intenta como texto
+        }
+
+        if (secret.trim().length() < 32) {
             throw new IllegalArgumentException(
                 "La clave JWT debe tener al menos 256 bits"
             );
         }
 
-        return new SecretKeySpec(bytes, "HmacSHA256");
+        try {
+            return java.security.MessageDigest.getInstance("SHA-256")
+                .digest(secret.trim().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     // ==========================================

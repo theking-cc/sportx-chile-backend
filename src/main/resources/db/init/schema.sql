@@ -180,7 +180,7 @@ CREATE TABLE IF NOT EXISTS `pagos` (
   `estado` enum('INICIADO','APROBADO','RECHAZADO','ANULADO','ERROR') NOT NULL DEFAULT 'INICIADO',
   `codigo_respuesta` int(11) DEFAULT NULL,
   `codigo_autorizacion` varchar(20) DEFAULT NULL,
-  `tipo_pago` varchar(5) DEFAULT NULL COMMENT 'VD dÃ©bito, VN crÃ©dito, VC cuotas, VP prepago...',
+  `tipo_pago` varchar(5) DEFAULT NULL COMMENT 'VD débito, VN crédito, VC cuotas, VP prepago...',
   `cuotas` int(11) DEFAULT NULL,
   `ultimos_digitos` varchar(4) DEFAULT NULL,
   `fecha_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
