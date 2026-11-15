@@ -18,10 +18,10 @@ public class PasarelaConfig {
             @Value("${sportx.webpay.ambiente:integracion}") String ambiente,
             @Value("${sportx.webpay.codigo-comercio}") String codigoComercio,
             @Value("${sportx.webpay.api-key}") String apiKey,
-            @Value("${sportx.frontend-url}") String frontendUrl) {
+            @Value("${sportx.backend-url}") String backendUrl) {
 
         return switch (ambiente.trim().toLowerCase()) {
-            case "simulado" -> new SimuladorPasarela(frontendUrl);
+            case "simulado" -> new SimuladorPasarela(backendUrl);
             case "produccion" -> new WebpayPlusPasarela(codigoComercio, apiKey, true);
             default -> new WebpayPlusPasarela(codigoComercio, apiKey, false);
         };

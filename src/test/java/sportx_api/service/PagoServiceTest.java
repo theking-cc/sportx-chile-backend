@@ -33,6 +33,7 @@ import sportx_api.repository.PagoRepository;
 class PagoServiceTest {
 
     private static final String FRONT = "http://127.0.0.1:5173";
+    private static final String BACK = "https://api.sportx.test";
 
     @Mock OrdenService ordenService;
     @Mock OrdenRepository ordenRepository;
@@ -43,7 +44,7 @@ class PagoServiceTest {
 
     @BeforeEach
     void crearServicio() {
-        service = new PagoService(ordenService, ordenRepository, pagoRepository, pasarela, FRONT);
+        service = new PagoService(ordenService, ordenRepository, pagoRepository, pasarela, FRONT, BACK);
     }
 
     private Pago pagoIniciado() {
@@ -186,7 +187,7 @@ class PagoServiceTest {
         CrearOrdenRequest datos = new CrearOrdenRequest("Calle 1", 1L, null);
         when(ordenService.reservar(5L, datos)).thenReturn(orden);
         when(pasarela.crear("SX7", "U5", new BigDecimal("24990"),
-                FRONT + "/api/v1/pagos/webpay/retorno"))
+                BACK + "/api/v1/pagos/webpay/retorno"))
             .thenReturn(new PasarelaPago.Inicio("https://webpay/form", "tok7"));
 
         IniciarPagoResponse r = service.iniciar(5L, datos);

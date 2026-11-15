@@ -36,19 +36,22 @@ public class PagoService {
     private final PagoRepository pagoRepository;
     private final PasarelaPago pasarela;
     private final String frontendUrl;
+    private final String backendUrl;
 
     public PagoService(
             OrdenService ordenService,
             OrdenRepository ordenRepository,
             PagoRepository pagoRepository,
             PasarelaPago pasarela,
-            @Value("${sportx.frontend-url}") String frontendUrl) {
+            @Value("${sportx.frontend-url}") String frontendUrl,
+            @Value("${sportx.backend-url}") String backendUrl) {
 
         this.ordenService = ordenService;
         this.ordenRepository = ordenRepository;
         this.pagoRepository = pagoRepository;
         this.pasarela = pasarela;
         this.frontendUrl = frontendUrl.replaceAll("/+$", "");
+        this.backendUrl = backendUrl.replaceAll("/+$", "");
     }
 
     // =========================================
@@ -76,7 +79,7 @@ public class PagoService {
             pago.getOrdenCompra(),
             "U" + usuarioId,
             orden.getMontoTotal(),
-            frontendUrl + "/api/v1/pagos/webpay/retorno");
+            backendUrl + "/api/v1/pagos/webpay/retorno");
 
         pago.setToken(inicio.token());
         pagoRepository.save(pago);

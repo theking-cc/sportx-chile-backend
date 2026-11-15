@@ -1,0 +1,25 @@
+-- Datos base (idempotente: INSERT IGNORE no modifica filas existentes).
+INSERT IGNORE INTO `roles` (`id_rol`,`nombre`,`descripcion`) VALUES
+('1','Administrador','Administración completa'),
+('2','Vendedor','Gestión de productos y pedidos'),
+('3','Cliente','Compras y consulta de pedidos propios');
+
+INSERT IGNORE INTO `regiones` (`id_region`,`nombre`) VALUES
+('2','Región de Valparaíso'),
+('1','Región Metropolitana de Santiago');
+
+INSERT IGNORE INTO `comunas` (`id_comuna`,`id_region`,`nombre`) VALUES
+('2','1','Providencia'),
+('1','1','Santiago'),
+('3','2','Viña del Mar');
+
+INSERT IGNORE INTO `categorias` (`id_categoria`,`nombre`,`descripcion`,`activo`) VALUES
+(1,'Calzado','Zapatillas y calzado deportivo',1),(2,'Equipamiento','Accesorios y equipos deportivos',1),(3,'Digital','Guías y rutinas digitales',1),(4,'Accesorios Deportivos','Accesorios para entrenamiento y deporte',0);
+
+INSERT IGNORE INTO `productos` (`id_producto`,`codigo`,`nombre`,`descripcion`,`precio`,`stock`,`stock_critico`,`imagen_url`,`id_categoria`,`activo`,`fecha_creacion`,`fecha_actualizacion`) VALUES
+(1,'RUN-001','Zapatillas Running Pro','Zapatillas amortiguadas para entrenamiento',79990,15,3,NULL,1,1,'2026-10-10 15:17:40','2026-10-10 15:17:40'),(2,'FIT-002','Banda de Resistencia Set','Set de 5 bandas elásticas de látex',12990,4,5,NULL,2,0,'2026-10-10 15:17:40','2026-10-12 20:12:25'),(3,'FREE-003','Guía Rutina Fitness PDF','Guía gratuita de entrenamiento funcional',0,999,10,NULL,3,1,'2026-10-10 15:17:40','2026-10-10 15:17:40'),(4,'FUT-004','Balón de Fútbol Profesional','Balón de fútbol tamaño 5',24990,20,5,NULL,2,1,'2026-10-12 20:06:51','2026-10-12 20:06:51'),(5,'SPORTX-006','Guantes de Entrenamiento','Guantes deportivos para gimnasio',15990,30,5,NULL,2,1,'2026-10-12 20:31:26','2026-10-12 20:31:26'),(6,'TEST-SEG-001','Producto Prueba Seguridad','Prueba de permisos del cliente',10000,10,2,NULL,1,0,'2026-10-12 22:09:53','2026-10-12 22:12:11');
+
+INSERT IGNORE INTO `usuarios` (`id_usuario`,`rut`,`nombre`,`apellidos`,`email`,`password_hash`,`id_rol`,`id_comuna`,`direccion`,`fecha_nacimiento`,`activo`) VALUES
+('2','22222222-2','Administrador','SportX','admin@sportx.test','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','1','1','Dirección de prueba SportX',NULL,'1'),
+('1','11111111-1','Cliente','Prueba SportX','cliente.prueba@example.com','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','3','2','Nueva 456','2000-05-15','1'),
+('3','33333333-3','Vendedor','SportX','vendedor@sportx.test','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','2','1','Dirección de prueba SportX',NULL,'1');

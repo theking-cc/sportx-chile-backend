@@ -39,6 +39,15 @@ Queda disponible en http://localhost:8080.
 | `FRONTEND_URL` | URL del frontend; Webpay vuelve a `FRONTEND_URL/api/v1/pagos/webpay/retorno` |
 | `WEBPAY_AMBIENTE` | `integracion` (por defecto, pruebas de Transbank), `produccion` o `simulado` |
 | `GOOGLE_CLIENT_ID` | Opcional. Habilita el inicio de sesión con Google |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Base de datos (por defecto MariaDB local `sportx_db_v2`, usuario `root`) |
+| `SPORTX_DB_INIT` | `always` crea las tablas que falten y carga los datos base (`src/main/resources/db/init`) |
+| `BACKEND_URL` | URL pública del backend, para el retorno de Webpay (por defecto igual a `FRONTEND_URL`) |
+
+## Despliegue en la nube
+
+- `Dockerfile`: imagen del backend (Java 21), ajustada a instancias de 512 MB.
+- `render.yaml`: backend como servicio Docker y frontend como sitio estático en Render.
+- Base de datos: cualquier MySQL/MariaDB administrado (por ejemplo, TiDB Cloud Starter). Con `SPORTX_DB_INIT=always` el backend crea el esquema y los datos base al iniciar.
 
 ## Documentación de la API
 

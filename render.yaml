@@ -1,0 +1,47 @@
+# Despliegue en Render: backend (Docker) + frontend (sitio estático).
+# Los valores marcados con sync: false se ingresan en el panel de Render.
+services:
+  - type: web
+    name: sportx-chile-backend
+    runtime: docker
+    plan: free
+    region: oregon
+    repo: https://github.com/theking-cc/sportx-chile-backend
+    branch: main
+    healthCheckPath: /api/v1/comunas
+    envVars:
+      - key: SPORTX_JWT_SECRET
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: SPORTX_DB_INIT
+        value: always
+      - key: WEBPAY_AMBIENTE
+        value: integracion
+      - key: FRONTEND_URL
+        value: https://sportx-chile-frontend.onrender.com
+      - key: BACKEND_URL
+        value: https://sportx-chile-backend.onrender.com
+      - key: SPORTX_CORS_ORIGINS
+        value: https://sportx-chile-frontend.onrender.com
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+
+  - type: web
+    name: sportx-chile-frontend
+    runtime: static
+    repo: https://github.com/theking-cc/sportx-chile-frontend
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        value: https://sportx-chile-backend.onrender.com/api/v1
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
