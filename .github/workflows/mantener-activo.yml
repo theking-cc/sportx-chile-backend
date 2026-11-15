@@ -1,0 +1,24 @@
+# Mantiene despierto el backend del plan gratis de Render.
+# Render apaga el servicio tras 15 minutos sin tráfico y la primera visita
+# tarda ~50 s en despertarlo. Esta tarea lo consulta cada 10 minutos.
+# GitHub puede retrasar las tareas programadas algunos minutos en horas de alta carga.
+name: Mantener backend activo
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Consultar la API pública
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 120 \
+            https://sportx-chile-backend.onrender.com/api/v1/categorias)
+          echo "Respuesta: $code"
+          test "$code" = "200"
