@@ -23,3 +23,17 @@ INSERT IGNORE INTO `usuarios` (`id_usuario`,`rut`,`nombre`,`apellidos`,`email`,`
 ('2','22222222-2','Administrador','SportX','admin@sportx.test','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','1','1','Dirección de prueba SportX',NULL,'1'),
 ('1','11111111-1','Cliente','Prueba SportX','cliente.prueba@example.com','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','3','2','Nueva 456','2000-05-15','1'),
 ('3','33333333-3','Vendedor','SportX','vendedor@sportx.test','$2a$10$3C0g1IWmjJyw3gHUMUWakudhIPfK/1wW5PGQXvNSPrwhvvtIECaDy','2','1','Dirección de prueba SportX',NULL,'1');
+
+-- V5: catálogo ampliado con imagen para cada producto (idempotente: no duplica ni pisa imágenes ya cargadas).
+INSERT IGNORE INTO `productos` (`codigo`,`nombre`,`descripcion`,`precio`,`precio_oferta`,`stock`,`stock_critico`,`imagen_url`,`id_categoria`,`activo`) VALUES
+('BOX-007','Guantes de Boxeo 14 oz','Guantes de cuero sintético con acolchado multicapa, ideales para sparring y saco.',34990,29990,12,3,'https://sportx-chile-frontend.onrender.com/productos/guantes-boxeo-14oz.jpg',2,1),
+('PES-008','Mancuernas Hexagonales 2 x 5 kg','Par de mancuernas de 5 kg con cabeza hexagonal de goma que no rueda.',39990,NULL,10,3,'https://sportx-chile-frontend.onrender.com/productos/mancuernas-hexagonales.jpg',2,1),
+('SAL-009','Cuerda para Saltar Speed','Cuerda de acero recubierto con mangos de aluminio y rodamientos, largo ajustable.',9990,7990,25,5,'https://sportx-chile-frontend.onrender.com/productos/cuerda-saltar-speed.jpg',2,1),
+('YOG-010','Mat de Yoga Antideslizante 6 mm','Mat de 183 x 61 cm y 6 mm de espesor, con correas para transportarlo.',19990,NULL,18,4,'https://sportx-chile-frontend.onrender.com/productos/mat-yoga.jpg',2,1),
+('BOT-011','Botella Deportiva 750 ml','Botella reutilizable libre de BPA con tapa antiderrame y marcas de medida.',8990,NULL,40,8,'https://sportx-chile-frontend.onrender.com/productos/botella-deportiva.jpg',2,1),
+('KET-012','Kettlebell 12 kg','Pesa rusa de hierro fundido con base plana y asa texturizada.',32990,27990,8,2,'https://sportx-chile-frontend.onrender.com/productos/kettlebell-12kg.jpg',2,1),
+('RUN-013','Zapatillas Trail Grip','Zapatillas de trail con suela de tacos para tierra y barro, y puntera reforzada.',89990,NULL,9,3,'https://sportx-chile-frontend.onrender.com/productos/zapatillas-trail-grip.jpg',1,1);
+UPDATE `productos` SET `imagen_url` = 'https://sportx-chile-frontend.onrender.com/productos/zapatillas-running-pro.jpg' WHERE `codigo` = 'RUN-001' AND (`imagen_url` IS NULL OR `imagen_url` = '');
+UPDATE `productos` SET `imagen_url` = 'https://sportx-chile-frontend.onrender.com/productos/guia-rutina-fitness.jpg' WHERE `codigo` = 'FREE-003' AND (`imagen_url` IS NULL OR `imagen_url` = '');
+UPDATE `productos` SET `imagen_url` = 'https://sportx-chile-frontend.onrender.com/productos/balon-futbol-profesional.jpg' WHERE `codigo` = 'FUT-004' AND (`imagen_url` IS NULL OR `imagen_url` = '');
+UPDATE `productos` SET `imagen_url` = 'https://sportx-chile-frontend.onrender.com/productos/guantes-entrenamiento.jpg' WHERE `codigo` = 'SPORTX-006' AND (`imagen_url` IS NULL OR `imagen_url` = '');
