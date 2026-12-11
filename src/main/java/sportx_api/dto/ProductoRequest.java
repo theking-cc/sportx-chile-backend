@@ -25,6 +25,10 @@ public record ProductoRequest(
     @DecimalMin(value = "0.0", message = "El precio no puede ser negativo")
     BigDecimal precio,
 
+    // Opcional: precio rebajado; debe ser menor que el precio normal.
+    @DecimalMin(value = "0.0", message = "El precio de oferta no puede ser negativo")
+    BigDecimal precioOferta,
+
     @NotNull(message = "El stock es obligatorio")
     @PositiveOrZero
     Integer stock,

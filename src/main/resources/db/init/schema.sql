@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS `productos` (
   `nombre` varchar(100) NOT NULL,
   `descripcion` text DEFAULT NULL,
   `precio` decimal(12,0) NOT NULL DEFAULT 0,
+  `precio_oferta` decimal(12,0) DEFAULT NULL COMMENT 'Precio rebajado; NULL = sin oferta',
   `stock` int(11) NOT NULL DEFAULT 0,
   `stock_critico` int(11) NOT NULL DEFAULT 5,
   `imagen_url` varchar(500) DEFAULT NULL,
@@ -192,3 +193,8 @@ CREATE TABLE IF NOT EXISTS `pagos` (
   CONSTRAINT `fk_pagos_orden` FOREIGN KEY (`id_orden`) REFERENCES `ordenes` (`id_orden`),
   CONSTRAINT `ck_pagos_monto` CHECK (`monto` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- V4: precio de oferta en bases creadas antes de esta columna (idempotente).
+ALTER TABLE `productos`
+  ADD COLUMN IF NOT EXISTS `precio_oferta` decimal(12,0) DEFAULT NULL
+    COMMENT 'Precio rebajado; NULL = sin oferta' AFTER `precio`;

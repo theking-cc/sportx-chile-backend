@@ -144,7 +144,7 @@ public class OrdenService {
 
             producto.setStock(producto.getStock() - item.getCantidad());
 
-            BigDecimal precio = producto.getPrecio();
+            BigDecimal precio = producto.getPrecioVenta();
             BigDecimal linea = precio.multiply(BigDecimal.valueOf(item.getCantidad()));
 
             DetalleOrden detalle = new DetalleOrden();

@@ -44,6 +44,13 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.listar());
     }
 
+    @Operation(summary = "Listar productos en oferta", description = "Público. Productos activos con precio de oferta menor que su precio normal.")
+    @GetMapping("/ofertas")
+    public ResponseEntity<List<ProductoResponse>> listarOfertas() {
+
+        return ResponseEntity.ok(productoService.listarOfertas());
+    }
+
     // GET - BUSCAR POR ID
     @Operation(summary = "Detalle de un producto", description = "Público.")
     @GetMapping("/{id}")

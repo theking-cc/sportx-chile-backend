@@ -41,6 +41,17 @@ public class ProductoService {
             .toList();
     }
 
+    // 1b. LISTAR PRODUCTOS EN OFERTA
+    public List<ProductoResponse> listarOfertas() {
+
+        return productoRepository
+            .findByActivoTrueAndCategoria_ActivoTrueOrderByIdAsc()
+            .stream()
+            .filter(Producto::isEnOferta)
+            .map(this::convertir)
+            .toList();
+    }
+
     // 2. BUSCAR PRODUCTO POR ID
     public ProductoResponse buscarPorId(Long id) {
 
@@ -75,6 +86,7 @@ public class ProductoService {
         producto.setNombre(datos.nombre().trim());
         producto.setDescripcion(datos.descripcion());
         producto.setPrecio(datos.precio());
+        producto.setPrecioOferta(validarOferta(datos));
         producto.setStock(datos.stock());
         producto.setStockCritico(datos.stockCritico());
         producto.setImagenUrl(datos.imagenUrl());
@@ -115,6 +127,7 @@ public class ProductoService {
         producto.setNombre(datos.nombre().trim());
         producto.setDescripcion(datos.descripcion());
         producto.setPrecio(datos.precio());
+        producto.setPrecioOferta(validarOferta(datos));
         producto.setStock(datos.stock());
         producto.setStockCritico(datos.stockCritico());
         producto.setImagenUrl(datos.imagenUrl());
@@ -140,7 +153,24 @@ public class ProductoService {
         productoRepository.save(producto);
     }
 
-    // 6. VALIDAR CATEGORÍA
+    // 6. VALIDAR PRECIO DE OFERTA (vacío = sin oferta)
+    private java.math.BigDecimal validarOferta(ProductoRequest datos) {
+
+        if (datos.precioOferta() == null) {
+            return null;
+        }
+
+        if (datos.precioOferta().compareTo(datos.precio()) >= 0) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "El precio de oferta debe ser menor que el precio normal"
+            );
+        }
+
+        return datos.precioOferta();
+    }
+
+    // 6b. VALIDAR CATEGORÍA
     private Categoria buscarCategoria(Long id) {
 
         return categoriaRepository
@@ -160,6 +190,7 @@ public class ProductoService {
             producto.getNombre(),
             producto.getDescripcion(),
             producto.getPrecio(),
+            producto.isEnOferta() ? producto.getPrecioOferta() : null,
             producto.getStock(),
             producto.getStockCritico(),
             producto.getImagenUrl(),

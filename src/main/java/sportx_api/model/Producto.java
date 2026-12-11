@@ -34,6 +34,10 @@ public class Producto {
     @Column(nullable = false, precision = 12, scale = 0)
     private BigDecimal precio;
 
+    // Precio rebajado opcional: si es menor que el precio, el producto está en oferta.
+    @Column(name = "precio_oferta", precision = 12, scale = 0)
+    private BigDecimal precioOferta;
+
     @Column(nullable = false)
     private Integer stock;
 
@@ -157,5 +161,25 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public BigDecimal getPrecioOferta() {
+        return precioOferta;
+    }
+
+    public void setPrecioOferta(BigDecimal precioOferta) {
+        this.precioOferta = precioOferta;
+    }
+
+    // Está en oferta si tiene un precio rebajado menor que el precio normal.
+    public boolean isEnOferta() {
+        return precioOferta != null
+            && precio != null
+            && precioOferta.compareTo(precio) < 0;
+    }
+
+    // Precio que paga el cliente: el de oferta si corresponde, si no el normal.
+    public BigDecimal getPrecioVenta() {
+        return isEnOferta() ? precioOferta : precio;
     }
 }

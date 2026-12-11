@@ -322,7 +322,7 @@ public class CarritoService {
                 );
 
                 BigDecimal subtotal =
-                    producto.getPrecio().multiply(
+                    producto.getPrecioVenta().multiply(
                         BigDecimal.valueOf(
                             detalle.getCantidad()
                         )
@@ -333,7 +333,7 @@ public class CarritoService {
                     producto.getId(),
                     producto.getCodigo(),
                     producto.getNombre(),
-                    producto.getPrecio(),
+                    producto.getPrecioVenta(),
                     detalle.getCantidad(),
                     subtotal
                 );
