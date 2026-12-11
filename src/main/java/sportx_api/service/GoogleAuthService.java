@@ -139,6 +139,8 @@ public class GoogleAuthService {
             usuario.getApellidos(),
             usuario.getEmail(),
             usuario.getRol().getNombre(),
-            jwtService.generarToken(usuario));
+            jwtService.generarToken(usuario),
+            jwtService.generarRefreshToken(usuario),
+            jwtService.getExpirationSeconds());
     }
 }

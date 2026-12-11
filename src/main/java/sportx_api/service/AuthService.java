@@ -157,22 +157,56 @@ public class AuthService {
             );
         }
 
-        // GENERAR TOKEN JWT
-        String token = jwtService.generarToken(usuario);
+        // GENERAR ACCESS TOKEN + REFRESH TOKEN
+        return sesion(usuario);
+    }
 
-        // DEVOLVER USUARIO Y TOKEN
+    // =========================================
+    // 3. RENOVAR SESIÓN CON EL REFRESH TOKEN
+    // =========================================
+    @Transactional(readOnly = true)
+    public AuthResponse refrescar(String refreshToken) {
+
+        Long usuarioId;
+
+        try {
+            usuarioId = jwtService.validarRefreshToken(refreshToken);
+        } catch (org.springframework.security.oauth2.jwt.JwtException ex) {
+            throw new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "La sesión expiró, inicia sesión nuevamente"
+            );
+        }
+
+        // EL USUARIO DEBE SEGUIR EXISTIENDO Y ACTIVO (rol actualizado desde la BD)
+        Usuario usuario = usuarioRepository
+            .findByIdConRol(usuarioId)
+            .filter(u -> Boolean.TRUE.equals(u.getActivo()))
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "El usuario no existe o está desactivado"
+            ));
+
+        return sesion(usuario);
+    }
+
+    // ACCESS TOKEN + REFRESH TOKEN NUEVOS
+    public AuthResponse sesion(Usuario usuario) {
+
         return new AuthResponse(
             usuario.getId(),
             usuario.getNombre(),
             usuario.getApellidos(),
             usuario.getEmail(),
             usuario.getRol().getNombre(),
-            token
+            jwtService.generarToken(usuario),
+            jwtService.generarRefreshToken(usuario),
+            jwtService.getExpirationSeconds()
         );
     }
 
     // =========================================
-    // 3. CONVERTIR USUARIO A RESPUESTA
+    // 4. CONVERTIR USUARIO A RESPUESTA
     // =========================================
     private AuthResponse convertir(Usuario usuario) {
 
@@ -182,6 +216,8 @@ public class AuthService {
             usuario.getApellidos(),
             usuario.getEmail(),
             usuario.getRol().getNombre(),
+            null,
+            null,
             null
         );
     }

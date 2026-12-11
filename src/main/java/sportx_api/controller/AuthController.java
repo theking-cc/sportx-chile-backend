@@ -16,10 +16,11 @@ import sportx_api.dto.GoogleLoginResponse;
 import sportx_api.dto.GoogleRegistroRequest;
 import sportx_api.service.GoogleAuthService;
 import sportx_api.dto.LoginRequest;
+import sportx_api.dto.RefreshRequest;
 import sportx_api.dto.RegistroRequest;
 import sportx_api.service.AuthService;
 
-@Tag(name = "Autenticación", description = "Registro e inicio de sesión con correo/contraseña o Google; devuelve un JWT.")
+@Tag(name = "Autenticación", description = "Registro e inicio de sesión con correo/contraseña o Google; devuelve un access token JWT y un refresh token.")
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -70,5 +71,13 @@ public class AuthController {
             @Valid @RequestBody LoginRequest datos) {
 
         return ResponseEntity.ok(authService.login(datos));
+    }
+
+    @Operation(summary = "Renovar sesión", description = "Público. Recibe el refresh token y devuelve un access token y un refresh token nuevos (rotación).")
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(
+            @Valid @RequestBody RefreshRequest datos) {
+
+        return ResponseEntity.ok(authService.refrescar(datos.refreshToken()));
     }
 }

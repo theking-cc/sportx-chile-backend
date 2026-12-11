@@ -118,11 +118,19 @@ public class JwtConfig {
             return OAuth2TokenValidatorResult.success();
         };
 
+        // UN REFRESH TOKEN NO SIRVE COMO CREDENCIAL DE ACCESO
+        OAuth2TokenValidator<Jwt> tipoAccessValidator = jwt ->
+            "refresh".equals(jwt.getClaimAsString("tipo"))
+                ? OAuth2TokenValidatorResult.failure(
+                    new OAuth2Error("invalid_token", "Un refresh token no da acceso a la API", null))
+                : OAuth2TokenValidatorResult.success();
+
         // VALIDACIONES DE SEGURIDAD
         decoder.setJwtValidator(
             new DelegatingOAuth2TokenValidator<>(
                 JwtValidators.createDefault(),
                 emisorValidator,
+                tipoAccessValidator,
                 usuarioJwtValidator
             )
         );
